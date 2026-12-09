@@ -139,17 +139,23 @@ def whisper_note(project: Path) -> str | None:
     if existing:
         print(f"  found: {existing}")
         return existing
+
+    try:
+        import faster_whisper  # noqa: F401
+        print("  found: faster-whisper (Python package)")
+        return None
+    except ImportError:
+        pass
+
+    print("  Not installed. Run:")
+    print("    pip install faster-whisper")
+    print("  Every dependency is a prebuilt wheel - no compiler, no WSL.")
+    print("  The model downloads on first use (about 1.5GB for 'medium').")
     if IS_WIN:
-        target = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "video-edit" / "whisper"
-        target.mkdir(parents=True, exist_ok=True)
-        print("  Not installed. Download the standalone Windows build from:")
+        print("")
+        print("  Prefer no Python dependency? Standalone build:")
         print("    https://github.com/Purfview/whisper-standalone-win/releases")
-        print(f"  and extract faster-whisper-xxl.exe to:\n    {target}")
-        print("\n  Not scripted on purpose: release asset names change, and silently")
-        print("  fetching the wrong one is worse than one manual step.")
-        print("  No Python, no compiler, no WSL needed.")
-        return str(target / "faster-whisper-xxl.exe")
-    print("  Not installed. Run: pip install faster-whisper")
+        print("  Extract the .exe, then set WHISPER_BIN in .env to its full path.")
     return None
 
 

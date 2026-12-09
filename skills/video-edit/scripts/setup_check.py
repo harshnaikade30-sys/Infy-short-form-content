@@ -31,26 +31,15 @@ INSTALL = {
 }
 
 WHISPER_HINT = {
-    "win": ("Download the standalone build from\n"
-            "    https://github.com/Purfview/whisper-standalone-win/releases\n"
-            "  put faster-whisper-xxl.exe on PATH, or set WHISPER_BIN in .env.\n"
-            "  (No Python, no compiler, no WSL needed.)"),
-    "mac": "pip install faster-whisper   # or: brew install whisper-cpp",
+    "win": ("pip install faster-whisper\n"
+            "    All dependencies ship as prebuilt wheels - no compiler, no WSL.\n"
+            "    The model downloads automatically on first use (~1.5GB for medium).\n"
+            "    If you would rather not use Python at all, grab the standalone build\n"
+            "    from https://github.com/Purfview/whisper-standalone-win/releases\n"
+            "    and set WHISPER_BIN in .env to the extracted .exe."),
+    "mac": "pip install faster-whisper",
     "linux": "pip install faster-whisper",
 }
-
-
-def resolve(tool: str) -> str | None:
-    """Full path to a command, accounting for .cmd/.exe shims on Windows."""
-    found = shutil.which(tool)
-    if found:
-        return found
-    if OS == "win":
-        for suffix in (".cmd", ".exe", ".bat"):
-            found = shutil.which(tool + suffix)
-            if found:
-                return found
-    return None
 
 
 def version_of(tool: str) -> str:

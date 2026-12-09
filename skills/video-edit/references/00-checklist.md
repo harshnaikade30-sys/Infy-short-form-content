@@ -8,7 +8,7 @@ everything below and prints the exact command for anything missing.
 | ffmpeg + ffprobe | cuts, concat, color match, encode | `winget install Gyan.FFmpeg` | `brew install ffmpeg` | `apt install ffmpeg` |
 | Node.js 20.19+ / 22.13+ / 24+ | runs Remotion | `winget install OpenJS.NodeJS.LTS` | `brew install node` | nodesource |
 | Remotion 4.0.x | the renderer | `npx create-video@latest` | same | same |
-| Faster-Whisper | word-level transcript | standalone `.exe`, see below | `pip install faster-whisper` | `pip install faster-whisper` |
+| Faster-Whisper | word-level transcript | `pip install faster-whisper` | `pip install faster-whisper` | `pip install faster-whisper` |
 | yt-dlp | pulling reference reels | `winget install yt-dlp` | `brew install yt-dlp` | `pip install yt-dlp` |
 | Python 3.10–3.12 | the helper scripts | `winget install Python.Python.3.12` | `brew install python@3.12` | preinstalled |
 
