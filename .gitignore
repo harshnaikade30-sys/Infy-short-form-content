@@ -25,6 +25,11 @@ style/inspiration/frames/
 !style/inspiration/videos/**/*.mp4
 !style/inspiration/videos/**/*.mov
 
+# The generated Remotion project. setup.py recreates it from
+# skills/video-edit/templates/remotion/, so committing it would duplicate the
+# templates and let the two drift apart.
+/reels/
+
 # Toolchain
 node_modules/
 __pycache__/

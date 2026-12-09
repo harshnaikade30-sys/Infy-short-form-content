@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import platform
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -39,10 +40,24 @@ WHISPER_HINT = {
 }
 
 
+def resolve(tool: str) -> str | None:
+    """Full path to a command, accounting for .cmd/.exe shims on Windows."""
+    found = shutil.which(tool)
+    if found:
+        return found
+    if OS == "win":
+        for suffix in (".cmd", ".exe", ".bat"):
+            found = shutil.which(tool + suffix)
+            if found:
+                return found
+    return None
+
+
 def version_of(tool: str) -> str:
+    exe = resolve(tool) or tool
     for flag in ("--version", "-version"):
         try:
-            proc = subprocess.run([tool, flag], capture_output=True, text=True, timeout=20)
+            proc = subprocess.run([exe, flag], capture_output=True, text=True, timeout=20)
         except (OSError, subprocess.SubprocessError):
             continue
         text = (proc.stdout or proc.stderr or "").strip()
@@ -97,10 +112,15 @@ def main() -> int:
         print("  [MISSING] whisper")
         missing.append("whisper")
 
-    root = Path(__file__).resolve().parents[3]
-    remotion = any((root / p).exists() for p in ("node_modules/remotion", "remotion.config.ts"))
-    print(f"  [{'ok' if remotion else 'note'}]{'      ' if remotion else '    '}remotion   "
-          f"{'found' if remotion else 'not set up yet - run: npx create-video@latest'}")
+    repo = Path(__file__).resolve().parents[3]
+    candidates = [Path(sys.argv[1])] if len(sys.argv) > 1 else []
+    candidates += [Path.cwd(), Path.cwd() / "reels", repo / "reels", repo]
+    found_at = next(
+        (c for c in candidates if (c / "node_modules" / "remotion").exists()), None)
+    if found_at:
+        print(f"  [ok]      remotion   {found_at}")
+    else:
+        print("  [note]    remotion   not set up yet - run: python setup.py")
 
     if env("FREEPIK_API_KEY"):
         print("  [ok]      freepik    key present")
