@@ -126,6 +126,9 @@ def main() -> int:
     ap.add_argument("video")
     ap.add_argument("--manifest", default="02_script/manifest.json")
     ap.add_argument("--format", choices=sorted(FORMATS), default=None)
+    ap.add_argument("--scale", type=float, default=1.0,
+                    help="the --scale the render used, so a preview is not "
+                         "reported as the wrong resolution")
     ap.add_argument("--dense", type=float, default=0.5,
                     help="seconds either side of each cut to sample closely")
     args = ap.parse_args()
@@ -154,9 +157,14 @@ def main() -> int:
     problems, notes = [], []
 
     # --- technical ----------------------------------------------------------
-    if (info["w"], info["h"]) != (spec["w"], spec["h"]):
+    want_w = round(spec["w"] * args.scale)
+    want_h = round(spec["h"] * args.scale)
+    if (info["w"], info["h"]) != (want_w, want_h):
         problems.append(f"resolution is {info['w']}x{info['h']}, expected "
-                        f"{spec['w']}x{spec['h']} for {fmt_name}")
+                        f"{want_w}x{want_h} for {fmt_name}"
+                        + (f" at scale {args.scale}" if args.scale != 1 else ""))
+    elif args.scale != 1:
+        notes.append(f"this is a {args.scale}x preview, not a master")
     if not info["audio"]:
         notes.append("no audio stream")
     if manifest and manifest.get("scenes"):

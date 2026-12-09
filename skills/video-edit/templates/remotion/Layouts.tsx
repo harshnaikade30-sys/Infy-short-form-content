@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 
 /**
  * Compositions. The failure these exist to prevent is the one reviewers see
@@ -183,3 +183,44 @@ export const Layered: React.FC<{
 /** Have two scenes in a row used the same composition? */
 export const repeatsLayout = (used: string[]): number[] =>
   used.map((l, i) => (i > 0 && l === used[i - 1] ? i : -1)).filter((i) => i >= 0);
+
+/**
+ * Keeps a scene alive.
+ *
+ * A scene with no camera is the commonest source of a dead-frozen stretch:
+ * the entrances land in the first second and then nothing moves at all for
+ * the rest of the shot. review.py reports it as a frozen section, and a
+ * viewer reads it as the video having stalled.
+ *
+ * The movement has to be big enough to survive pixel quantisation. At a 0.5
+ * preview scale a drift of about two pixels a second rounds to the same
+ * pixels for frames at a time, which produces genuinely identical frames - so
+ * the subtlety that looks right in theory reads as a freeze in the file.
+ * Three percent with a 16px travel is still invisible as movement and does
+ * survive. Use `amount: 0` only for a beat that is deliberately frozen.
+ */
+export const Alive: React.FC<{
+  children: React.ReactNode;
+  /** total scale added across `overSec` seconds */
+  amount?: number;
+  overSec?: number;
+  fps?: number;
+  drift?: [number, number];
+}> = ({ children, amount = 0.03, overSec = 6, fps = 30, drift = [0, -16] }) => {
+  const frame = useCurrentFrame();
+  // Not clamped at 1: a hold longer than `overSec` must keep moving, or it
+  // goes still exactly when the cap is reached.
+  const p = frame / (overSec * fps);
+  const scale = 1 + amount * p;
+  const [dx, dy] = drift;
+  return (
+    <AbsoluteFill
+      style={{
+        transform: `translate(${(dx * p).toFixed(2)}px, ${(dy * p).toFixed(2)}px) scale(${scale.toFixed(4)})`,
+        transformOrigin: "50% 50%",
+      }}
+    >
+      {children}
+    </AbsoluteFill>
+  );
+};

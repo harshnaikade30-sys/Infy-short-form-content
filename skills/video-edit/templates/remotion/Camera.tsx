@@ -104,8 +104,10 @@ export const useFraming = (
   const held = shots[heldIndex];
   const rate = held?.drift ?? 0.012;
   if (rate > 0 && frame > heldFrom) {
+    // No cap. Capping it meant a long hold went perfectly still the moment
+    // the cap was reached, which is the fault this drift exists to prevent.
     const secs = (frame - heldFrom) / FPS;
-    const grow = 1 + rate * Math.min(secs, 6);
+    const grow = 1 + rate * secs;
     const cx = stage.w / 2;
     const cy = stage.h / 2;
     current = {
