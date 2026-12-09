@@ -16,11 +16,15 @@ Two independent defences, both checked here:
 Python files are checked for non-ASCII too, because printing a smart quote to
 a legacy Windows console raises UnicodeEncodeError.
 
+Also runs pyflakes over every .py, because py_compile does NOT catch an
+undefined name. A refactor once deleted a function that another function still
+called, and it shipped: the file compiled fine and failed with NameError only
+when a user ran it.
+
 Run before committing:  python tools/check_encoding.py
 """
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -43,6 +47,29 @@ def offenders(text: str) -> list[tuple[int, str, str]]:
                 out.append((n, ch, f"U+{ord(ch):04X}"))
                 break
     return out
+
+
+def pyflakes() -> int:
+    """Undefined names, unused imports. py_compile sees none of this."""
+    import shutil
+    import subprocess
+    import sys
+    if shutil.which("pyflakes") is None:
+        try:
+            import pyflakes  # noqa: F401
+        except ImportError:
+            print("note: pyflakes not installed (pip install pyflakes) - skipping lint")
+            return 0
+    targets = [str(p) for p in walk(".py") if p.name != "check_encoding.py"]
+    result = subprocess.run([sys.executable, "-m", "pyflakes", *targets],
+                            capture_output=True, text=True)
+    output = (result.stdout + result.stderr).strip()
+    if output:
+        print(output)
+        count = len(output.splitlines())
+        print(f"\n{count} lint problem(s).")
+        return count
+    return 0
 
 
 def main() -> int:
@@ -75,7 +102,11 @@ def main() -> int:
                 failures += 1
 
     if failures:
-        print(f"\n{failures} problem(s). Replace smart quotes and dashes with ASCII.")
+        print(f"\n{failures} encoding problem(s). Replace smart quotes and dashes with ASCII.")
+        return 1
+
+    failures += pyflakes()
+    if failures:
         return 1
 
     counts = (len(list(walk(".ps1"))), len(list(walk(".py"))))

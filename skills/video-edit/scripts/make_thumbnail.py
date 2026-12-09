@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import die, fmt_spec, load_project, project_root, run  # noqa: E402
+from _common import die, load_project, project_root, run  # noqa: E402
 
 SIZES = {"landscape": (1280, 720), "vertical": (1080, 1920), "square": (1080, 1080)}
 

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -28,7 +27,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--crossfade", type=float, default=0.0,
                         help="seconds; 0 means hard cuts (the default and usually right)")
-    args = parser.parse_args()
+    parser.parse_args()
 
     root = project_root()
     project = load_project(root)

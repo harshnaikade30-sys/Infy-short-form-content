@@ -12,8 +12,8 @@ from __future__ import annotations
 
 import argparse
 import getpass
+import importlib.util
 import json
-import os
 import platform
 import shutil
 import subprocess
@@ -140,12 +140,9 @@ def whisper_note(project: Path) -> str | None:
         print(f"  found: {existing}")
         return existing
 
-    try:
-        import faster_whisper  # noqa: F401
+    if importlib.util.find_spec("faster_whisper") is not None:
         print("  found: faster-whisper (Python package)")
         return None
-    except ImportError:
-        pass
 
     print("  Not installed. Run:")
     print("    pip install faster-whisper")

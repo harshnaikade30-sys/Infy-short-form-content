@@ -2,6 +2,7 @@
 """Verify every tool the pipeline needs. Exits non-zero if anything is missing."""
 from __future__ import annotations
 
+import importlib.util
 import platform
 import re
 import shutil
@@ -10,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import env, have, run  # noqa: E402
+from _common import env, have  # noqa: E402
 
 OS = {"Windows": "win", "Darwin": "mac"}.get(platform.system(), "linux")
 
@@ -42,6 +43,19 @@ WHISPER_HINT = {
 }
 
 
+def resolve(tool: str) -> str | None:
+    """Full path to a command, accounting for .cmd/.exe shims on Windows."""
+    found = shutil.which(tool)
+    if found:
+        return found
+    if OS == "win":
+        for suffix in (".cmd", ".exe", ".bat"):
+            found = shutil.which(tool + suffix)
+            if found:
+                return found
+    return None
+
+
 def version_of(tool: str) -> str:
     exe = resolve(tool) or tool
     for flag in ("--version", "-version"):
@@ -71,11 +85,9 @@ def whisper_path() -> str | None:
     for candidate in ("faster-whisper-xxl", "faster-whisper", "whisper-faster", "whisper"):
         if have(candidate):
             return candidate
-    try:
-        import faster_whisper  # noqa: F401
+    if importlib.util.find_spec("faster_whisper") is not None:
         return "python:faster_whisper"
-    except ImportError:
-        return None
+    return None
 
 
 def main() -> int:

@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import NoReturn
 
 # A legacy Windows console defaults to a codepage that cannot encode much
 # beyond ASCII, and print() raises UnicodeEncodeError rather than degrading.
@@ -150,7 +151,7 @@ def ts(seconds: float) -> str:
     return f"{int(minutes):02d}:{sec:06.3f}"
 
 
-def die(message: str) -> "NoReturn":  # type: ignore[valid-type]
+def die(message: str) -> NoReturn:
     print(f"error: {message}", file=sys.stderr)
     raise SystemExit(1)
 
