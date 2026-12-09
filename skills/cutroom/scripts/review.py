@@ -241,6 +241,32 @@ def main() -> int:
         if ink_fraction(g, (int(w * side), 0, int(w * (1 - side)), h)) < 0.0015:
             notes.append(f"{label}: almost nothing inside the safe box")
 
+        # How much of the readable band is actually used. A scene can clear
+        # every other check and still be mostly nothing - a line of type
+        # floating in a field with the rest of the frame unspent. Measured in
+        # bands so that a composition which deliberately leaves air at one end
+        # is not punished for it: what matters is how many bands are empty.
+        band_top = int(h * top)
+        band_bot = int(h * (1 - bottom))
+        band_h = band_bot - band_top
+        if band_h > 40:
+            bands = 6
+            used = 0
+            for i in range(bands):
+                y0 = band_top + (band_h * i) // bands
+                y1 = band_top + (band_h * (i + 1)) // bands
+                if ink_fraction(g, (int(w * side), y0, int(w * (1 - side)), y1)) > 0.004:
+                    used += 1
+            share = used / bands
+            if share <= 1 / 3:
+                problems.append(f"{label}: {int((1 - share) * 100)}% of the "
+                                "readable band is empty - the frame is mostly "
+                                "unspent space")
+            elif share <= 0.5:
+                notes.append(f"{label}: {int((1 - share) * 100)}% of the "
+                             "readable band is empty - check this is air, not "
+                             "an unfinished composition")
+
     sheet = contact_sheet(picks, out / "contact-scenes.png")
     dense_sheet = contact_sheet(dense, out / "contact-cuts.png", cols=4) if dense else None
 

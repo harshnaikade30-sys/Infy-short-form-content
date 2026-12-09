@@ -19,7 +19,7 @@ if [ "$MODE" = "project" ]; then DEST="$(pwd)/.claude/skills"; fi
 
 case "$MODE" in
   check)
-    python3 "${REPO}/skills/video-edit/scripts/setup_check.py"
+    python3 "${REPO}/skills/cutroom/scripts/setup_check.py"
     ;;
   uninstall)
     rm -rf "${DEST}/video-edit"
@@ -28,9 +28,9 @@ case "$MODE" in
   *)
     mkdir -p "$DEST"
     rm -rf "${DEST}/video-edit"
-    cp -r "${REPO}/skills/video-edit" "${DEST}/video-edit"
+    cp -r "${REPO}/skills/cutroom" "${DEST}/video-edit"
     echo "installed to ${DEST}/video-edit"
     echo
-    python3 "${REPO}/skills/video-edit/scripts/setup_check.py" || true
+    python3 "${REPO}/skills/cutroom/scripts/setup_check.py" || true
     ;;
 esac

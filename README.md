@@ -61,7 +61,7 @@ Claude can't see or hear a video. It reads one, through tools:
 | Freepik API | generating images and clips a scene needs (optional) |
 
 The pipeline runs in eleven steps, detailed in
-[`skills/video-edit/references/01-pipeline.md`](skills/video-edit/references/01-pipeline.md).
+[`skills/cutroom/references/01-pipeline.md`](skills/cutroom/references/01-pipeline.md).
 Two of them are hard stops where Claude waits for you:
 
 **Step 0 — the format gate.** Every run begins by asking which platform,
@@ -84,7 +84,7 @@ grid crops for Reels.
 
 | Layer | Fixes | Lives in |
 |---|---|---|
-| **Structure** | Which scene types exist and how they animate | `skills/video-edit/references/02-rulebook.md` |
+| **Structure** | Which scene types exist and how they animate | `skills/cutroom/references/02-rulebook.md` |
 | **Brand** | Colour, type, radius, motion timing, tone | `style/brands/<id>.json` |
 | **Reference** | Pacing and vocabulary from your own reels | `style/animations/`, `style/inspiration/` |
 
@@ -112,7 +112,7 @@ The scene vocabulary, in full in the rulebook:
 ## Repo layout
 
 ```
-skills/video-edit/
+skills/cutroom/
   SKILL.md              what Claude reads first
   references/           the style definition and the pipeline
   scripts/              transcribe, cut, colour-match, plan, cue, encode

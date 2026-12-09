@@ -8,7 +8,7 @@ work. It takes about 45 minutes and exercises every stage.
 ```powershell
 cd C:\Users\harsh\Infy-short-form-content
 git pull
-python skills\video-edit\scripts\setup_check.py reels
+python skills\cutroom\scripts\setup_check.py reels
 ```
 
 Everything must say `[ok]`. In particular **whisper** — nothing transcribes
@@ -60,7 +60,7 @@ should catch it.
 ## 2. Create the project
 
 ```powershell
-python skills\video-edit\scripts\new_project.py "smoke test" --format vertical --duration 30
+python skills\cutroom\scripts\new_project.py "smoke test" --format vertical --duration 30
 ```
 
 Copy the clip into `smoke-test\01_input\`, and your Freepik key into

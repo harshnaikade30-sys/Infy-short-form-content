@@ -11,9 +11,9 @@ Set up a video editing project using the video-edit skill.
 
 1. Install the skill if it isn't already present:
    git clone https://github.com/USERNAME/video-edit-skill.git
-   Copy skills/video-edit into ~/.claude/skills/ (Windows: %USERPROFILE%\.claude\skills\)
+   Copy skills/cutroom into ~/.claude/skills/ (Windows: %USERPROFILE%\.claude\skills\)
 
-2. Run skills/video-edit/scripts/setup_check.py and install anything it reports
+2. Run skills/cutroom/scripts/setup_check.py and install anything it reports
    as missing. On Windows use the standalone Faster-Whisper executable it names
    — do not install WSL.
 
@@ -40,7 +40,7 @@ Set up a video editing project using the video-edit skill.
 5. Copy the Remotion templates and my brand file into a Remotion project:
    npx create-video@latest   (blank TypeScript template)
    npx remotion add @remotion/media @remotion/google-fonts @remotion/captions
-   cp -r skills/video-edit/templates/remotion/* <remotion>/src/
+   cp -r skills/cutroom/templates/remotion/* <remotion>/src/
    cp style/brands/<brand>.json <remotion>/src/brand.json
    Set FORMAT in src/theme.ts to the format I chose.
 
@@ -52,7 +52,7 @@ Set up a video editing project using the video-edit skill.
 7. Tell me the absolute path of the project folder and ask me to connect it,
    then stop and wait. Do not start editing.
 
-Follow skills/video-edit/SKILL.md from Step 3 once I've put footage in 01_input/
+Follow skills/cutroom/SKILL.md from Step 3 once I've put footage in 01_input/
 and connected the folder. Two hard rules: generate the planning document and stop
 for me to fill it in before you build anything, and don't call the video done
 until Step 11 has produced the cover.

@@ -1,9 +1,17 @@
 ---
-name: video-edit
-description: Edit a raw talking-head or screen-recording video into a finished, premium edit — cuts, captions, motion graphics, sound design and music — rendered with Remotion. Use whenever the user wants a reel, short, YouTube video or square post edited, animated, captioned or motion-graphic'd from raw footage, or asks to "edit this video", "make a reel", "add motion graphics", "caption this", or names the input/script/output project folders this skill creates.
+name: cutroom
+description: >-
+  Cutroom, the short-form video edit skill. Turns raw talking-head footage, screen
+  recordings or a bare script into a finished, publishable edit - cuts, captions,
+  motion graphics, sound and a cover - rendered with Remotion in a declared house
+  style, with a finish gate that reviews its own render before it is sent. Use
+  whenever the user wants a reel, short, YouTube video or square post edited,
+  animated, captioned or motion-graphic'd, asks to "edit this video", "make a
+  reel", "cut this down", "add motion graphics" or "caption this", or names the
+  input, script or output folders this skill creates.
 ---
 
-# Video Edit
+# Cutroom
 
 Turns raw footage into a finished edit in a defined house style. Claude never
 opens an NLE: it reads the footage through tools, plans with the user, builds
@@ -37,6 +45,15 @@ the edit as Remotion code, and renders an MP4.
 6. **Never commit secrets.** The Freepik key lives in `.env`, which is
    gitignored. It is per-machine: a new device needs its own `.env`.
 7. **The cover is part of the deliverable.** Step 11 is not optional.
+8. **A cut moves in three places and nothing else moves**
+   (`references/19-moments.md`): the entrance, one dealt moment, and the
+   baseline layer. Moments are dealt by `scripts/deal.py`, never chosen by
+   taste, and the budget is one for a short film and two for a long one -
+   never three. A motion with no stated purpose in the manifest is cut.
+9. **The gate decides when it is finished, not you.** Arm
+   `scripts/gate.py` on the render and run it. While it reports problems the
+   edit is not done. A finding stands only when it is waived with a written
+   reason, and a waived finding is reported as waived, never as passed.
 
 ## Style layers
 

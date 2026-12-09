@@ -4,7 +4,7 @@ Copy this folder into the Remotion project's `src/` and copy the chosen brand
 file to `src/brand.json`:
 
 ```
-cp -r skills/video-edit/templates/remotion/* my-reels/src/
+cp -r skills/cutroom/templates/remotion/* my-reels/src/
 cp style/brands/infylearn.json my-reels/src/brand.json
 ```
 

@@ -12,7 +12,7 @@ Last updated: 2026-12-09.
 
 Two things, built together:
 
-1. **A shareable Claude skill** (`skills/video-edit/`) that turns raw footage
+1. **A shareable Claude skill** (`skills/cutroom/`) that turns raw footage
    into a finished short-form edit — cuts, captions, motion graphics, sound,
    cover — rendered with Remotion. It is meant to produce the same result on
    any machine, for anyone on the team.
@@ -39,7 +39,7 @@ independent implementation of the approaches.
 | Dheeraj Mehra, "Claude Edited My Next YouTube Video in 90 Minutes" | The four-tool local setup (ffmpeg, Whisper, Remotion, yt-dlp) and the Reference / Input / Output folder convention |
 | Aprilynne Alter, "give me 9 minutes, I'll make your thumbnails 81% better" | Cover briefing: question-and-emotion before subject; survive the crop; collect mechanisms not images; the three quick fixes |
 
-The five keys, in full in `skills/video-edit/references/02-rulebook.md`:
+The five keys, in full in `skills/cutroom/references/02-rulebook.md`:
 captions, UI listicles, UI pops and counters, the hook, full-screen animations.
 Plus a fifth device added from the transcript — **the pattern break** (track the
 subject, desaturate, reverb, no graphic) for the line that undercuts.
@@ -107,7 +107,7 @@ Windows 11, PowerShell 5.1. Intel integrated graphics, so everything is CPU.
 | yt-dlp | 2026.12.06 |
 | faster-whisper | 1.2.1, `medium` model downloaded and cached |
 | Remotion | installed in `C:\Users\harsh\Infy-short-form-content\reels` (242 packages) |
-| Skill | installed at `C:\Users\harsh\.claude\skills\video-edit` |
+| Skill | installed at `C:\Users\harsh\.claude\skills\cutroom` |
 | Freepik key | in `reels\.env`, gitignored. **Never commit it, never print it back.** |
 
 Setup is `setup-windows.ps1` (winget + PATH refresh) handing off to `setup.py`,
@@ -272,8 +272,8 @@ A 7-minute 16:9 edit is several hours. Say so before starting.
 
 ## 11. Picking this up
 
-1. Read `README.md`, then `skills/video-edit/SKILL.md`.
-2. `skills/video-edit/references/` holds the pipeline, rulebook, lookbook, brand
+1. Read `README.md`, then `skills/cutroom/SKILL.md`.
+2. `skills/cutroom/references/` holds the pipeline, rulebook, lookbook, brand
    layer, formats, Freepik, planning doc, sound, colour match, pitfalls, covers
    and review notes, numbered in pipeline order.
 3. `prompts/00-bootstrap.md` sets up a project folder on a new machine.
