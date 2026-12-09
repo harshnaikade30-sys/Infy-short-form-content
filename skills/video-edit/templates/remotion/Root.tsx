@@ -1,17 +1,25 @@
 import React from "react";
-import { Composition, AbsoluteFill, OffthreadVideo, Sequence, staticFile } from "remotion";
-import { fmt, FPS } from "./theme";
+import { Composition, AbsoluteFill, OffthreadVideo, staticFile } from "remotion";
+import { loadFont as loadPoppins } from "@remotion/google-fonts/Poppins";
+import { loadFont as loadGaramond } from "@remotion/google-fonts/EBGaramond";
+import { fmt, FPS, FORMAT } from "./theme";
 import { Captions, CaptionCard } from "./Captions";
 import { SafeArea } from "./SafeArea";
+import { ThumbnailComposition } from "./Thumbnail";
+
+// Load before any composition registers, or the first frames render in a
+// fallback face and the style silently drifts.
+loadPoppins();
+loadGaramond();
 
 /**
- * Example composition. Claude replaces the body of <Edit/> with one <Sequence>
- * per beat of the filled edit-plan.md, in plan order.
+ * Claude replaces the body of <Edit/> with one <Sequence> per beat of the
+ * filled edit-plan.md, in plan order.
  *
  * Conventions:
  *  - A-roll runs underneath for the whole piece; full-screen scenes cover it.
  *  - Captions render on top of everything except full-screen text scenes.
- *  - Every Sequence's `from` and `durationInFrames` come from the plan's timings.
+ *  - Every Sequence's `from` and `durationInFrames` come from the plan timings.
  */
 
 export type EditProps = {
@@ -52,5 +60,6 @@ export const RemotionRoot: React.FC = () => (
         showSafeArea: false,
       }}
     />
+    <ThumbnailComposition format={FORMAT} />
   </>
 );

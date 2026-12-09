@@ -13,10 +13,22 @@ Runs natively on **Windows, macOS and Linux**. No WSL. No Premiere Pro.
 
 ## Quick start
 
+**Windows — one command, everything:**
+
+```powershell
+git clone https://github.com/harshnaikade30-sys/Infy-short-form-content.git
+cd Infy-short-form-content
+powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1
+```
+
+That installs ffmpeg, Node, Python, yt-dlp and git, creates the Remotion
+project with the templates and brand tokens, installs the skill, and prompts
+once for the Freepik key (stored in a gitignored `.env`, never committed).
+
+**macOS / Linux:**
+
 ```bash
-git clone https://github.com/USERNAME/video-edit-skill.git
-cd video-edit-skill
-./install.sh              # Windows: .\install.ps1
+./install.sh              # then: npx create-video@latest
 ```
 
 Then paste [`prompts/00-bootstrap.md`](prompts/00-bootstrap.md) into Claude. It
@@ -67,6 +79,11 @@ grid crops for Reels.
 Later layers only override what they explicitly define. A reference reel never
 overrides a brand token — that is how the look stays consistent while still
 learning from new material.
+
+Type is Poppins throughout, with an italic Garamond for the one or two
+highlighted words per caption line. Video type deliberately differs from
+product UI type (Lato/Inter) — caption type at 64px and UI type at 14px are
+different jobs.
 
 ### The five keys
 

@@ -1,23 +1,108 @@
 {
   "id": "board-infinity",
   "name": "Board Infinity",
-  "status": "INCOMPLETE — fill these in before using this brand",
-  "note": "Values marked TODO must be replaced with the real Board Infinity tokens. The skill will refuse to build with a TODO value rather than guess.",
+  "note": "Identical to InfyLearn for now — InfyLearn sits under Board Infinity and they share colour, type and shape tokens. Fork the values here if the two brands ever diverge; the skill reads this file, not infylearn.json.",
   "color": {
-    "primary": "TODO",
-    "success": "TODO",
-    "warning": "TODO",
-    "error": "TODO",
-    "text": { "primary": "TODO", "secondary": "TODO", "tertiary": "TODO", "onDark": "#FFFFFF" },
-    "surface": { "base": "#FFFFFF", "layout": "TODO", "border": "TODO", "primarySubtle": "TODO" }
+    "primary": "#0075EB",
+    "success": "#05C170",
+    "warning": "#FCA106",
+    "error": "#D13845",
+    "info": "#0075EB",
+    "blueRamp": [
+      "#F5FAFF",
+      "#E6F3FF",
+      "#BDDEFF",
+      "#8AC4FF",
+      "#57ABFF",
+      "#1F8FFF",
+      "#0075EB",
+      "#006BD6",
+      "#004CA3",
+      "#002B6B",
+      "#00173D"
+    ],
+    "neutralRamp": [
+      "#FFFFFF",
+      "#FAFAFA",
+      "#F5F5F5",
+      "#F0F0F0",
+      "#D9D9D9",
+      "#BFBFBF",
+      "#8C8C8C",
+      "#595959",
+      "#434343",
+      "#262626",
+      "#1F1F1F",
+      "#141414",
+      "#000000"
+    ],
+    "text": {
+      "primary": "#262626",
+      "secondary": "#595959",
+      "tertiary": "#8C8C8C",
+      "onDark": "#FFFFFF"
+    },
+    "surface": {
+      "base": "#FFFFFF",
+      "layout": "#FAFAFA",
+      "border": "#D9D9D9",
+      "primarySubtle": "#F5FAFF"
+    }
   },
-  "type": { "families": { "display": "TODO", "body": "TODO" }, "weights": { "regular": 400, "semibold": 600, "bold": 700 } },
-  "shape": { "radius": "TODO", "strokeWidth": 1.5 },
+  "type": {
+    "families": {
+      "body": "Poppins",
+      "display": "Poppins",
+      "accent": "EB Garamond",
+      "accentPreferred": "Apple Garamond"
+    },
+    "note": "Poppins carries all regular caption and display text. The accent family is the italic serif used for the one or two highlighted words per caption line.\naccentPreferred is the face Harsh asked for; accent is what actually renders. Apple Garamond is an Apple-proprietary font: it is not on Windows, not on Google Fonts, and cannot be redistributed in this repo, so a render on any non-Mac machine would silently fall back to a default serif and the style would drift. EB Garamond is a free Google Font with the same humanist-italic character and is what the templates load. Change `accent` if you license something closer.",
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "black": 900
+    },
+    "accentStyle": "italic"
+  },
+  "shape": {
+    "radius": 10,
+    "radiusSm": 8,
+    "radiusXs": 8,
+    "strokeWidth": 1.5
+  },
   "motion": {
-    "popIn": { "durationMs": 320, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "scaleFrom": 0.92, "opacityFrom": 0, "blurFromPx": 8 },
-    "popOut": { "durationMs": 220, "easing": "cubic-bezier(0.4, 0, 1, 1)", "scaleTo": 0.96, "opacityTo": 0 },
-    "slide": { "durationMs": 420, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "distancePx": 48 }
+    "popIn": {
+      "durationMs": 320,
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "scaleFrom": 0.92,
+      "opacityFrom": 0,
+      "blurFromPx": 8
+    },
+    "popOut": {
+      "durationMs": 220,
+      "easing": "cubic-bezier(0.4, 0, 1, 1)",
+      "scaleTo": 0.96,
+      "opacityTo": 0
+    },
+    "slide": {
+      "durationMs": 420,
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "distancePx": 48
+    }
   },
-  "tone": { "voice": "TODO", "avoid": [] },
-  "logo": { "path": "03_assets/brand/board-infinity-logo.svg", "clearspaceMultiple": 1.0, "minHeightPx": 48 }
+  "tone": {
+    "voice": "Direct, practical, no hype. Speak to educators and placement teams, not to consumers.",
+    "avoid": [
+      "exclamation marks in on-screen text",
+      "emoji in captions",
+      "superlatives without a number"
+    ]
+  },
+  "logo": {
+    "path": "03_assets/brand/board-infinity-logo.svg",
+    "clearspaceMultiple": 1.0,
+    "minHeightPx": 48
+  }
 }

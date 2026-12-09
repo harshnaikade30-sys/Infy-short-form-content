@@ -22,14 +22,18 @@ legible over any footage: a gradient from transparent at the top of the lower
 third to 55% black at the bottom, plus a 12px backdrop blur. The gradient must
 be a gradient — a hard-edged box reads as cheap.
 
-**Type.** Two fonts working together:
-- *Body* — `brand.type.families.body`, weight 600, for ordinary words.
-- *Accent* — `brand.type.families.display`, weight 900, for the one or two
+**Type.** Two faces working together:
+- *Body* — `brand.type.families.body` (Poppins), weight 600, for ordinary words.
+- *Accent* — `brand.type.families.accent`, italic, for the one or two
   emphasised words in each line, tinted `brand.color.primary`.
 
-InfyLearn has no script face, so emphasis is carried by weight and color, not
-by a second typeface. Do not add a handwriting or script font to an InfyLearn
-edit.
+The pairing is a geometric sans against a humanist italic serif. The contrast
+between the two is what makes the line read as designed rather than captioned —
+so never set an accent word in the body face at a heavier weight and call it
+emphasis. Use the accent face or don't emphasise.
+
+Do not introduce a third face. If a word needs more weight than the accent face
+gives it, the problem is the line, not the typography.
 
 **Composition order.** Place the accent words first — pick the one or two words
 that carry the meaning of the line. Then fit the rest of the sentence into the

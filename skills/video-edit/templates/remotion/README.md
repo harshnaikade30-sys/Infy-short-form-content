@@ -39,6 +39,18 @@ one large text element and one supporting graphic from the others.
 
 ## Fonts
 
-`brand.type.families` names the faces. Load them with `@remotion/google-fonts`
-(Lato and Inter are both available there) in `Root.tsx` before registering
-compositions — otherwise the first frames render in a fallback face.
+`brand.type.families` names the faces: `body` (Poppins) for everything ordinary,
+`accent` (EB Garamond, italic) for highlighted caption words.
+
+Load both with `@remotion/google-fonts` in `Root.tsx` before registering
+compositions — otherwise the first frames render in a fallback face:
+
+```ts
+import { loadFont as loadPoppins } from "@remotion/google-fonts/Poppins";
+import { loadFont as loadGaramond } from "@remotion/google-fonts/EBGaramond";
+loadPoppins();
+loadGaramond();
+```
+
+`families.accentPreferred` records the face the brand owner wants; `accent` is
+what renders. See `references/04-brands.md` for why they can differ.

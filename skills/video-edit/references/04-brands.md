@@ -25,11 +25,23 @@ easing, tone of on-screen copy, logo.
 May not: the scene vocabulary, the safe areas, caption line limits, the
 composition rules in the rulebook. Those are structural and shared.
 
-## Type substitution
+## Type
 
-If a brand has no display/script face for accent words, emphasis is carried by
-weight and color instead. Never introduce a typeface that is not in the brand
+`families.body` carries everything ordinary; `families.accent` is the italic
+face for highlighted words. Never introduce a typeface that is not in the brand
 file — this is the most common way a video drifts off-brand.
+
+`families.accentPreferred` records the face the brand owner actually wants.
+`families.accent` is what renders. They differ when the preferred face cannot be
+installed everywhere — a proprietary system font, for instance, which would
+render correctly on one machine and silently fall back on another. Reproducible
+output beats an exact face: a render that looks different per machine defeats
+the point of this repo. If you license the preferred face across all machines,
+move it into `accent` and the templates pick it up.
+
+Video type does not have to match product UI type. InfyLearn's interface uses
+Lato and Inter; its video uses Poppins. That is deliberate, not drift — caption
+type at 64px and UI type at 14px are different jobs.
 
 ## Keeping in sync
 

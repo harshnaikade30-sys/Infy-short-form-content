@@ -113,7 +113,7 @@ crop with `--check`. Produce 3–4 text variants. See `references/11-thumbnails.
 - `references/08-sound.md` — cue sheet, SFX, music, loudness
 - `references/09-color-match.md` — basic shot matching
 - `references/10-pitfalls.md` — read this before the first build
-- `references/11-thumbnails.md` — covers and thumbnails, per platform
+- `references/11-thumbnails.md` — covers: the hook, frozen
 
 ## Honest limits
 

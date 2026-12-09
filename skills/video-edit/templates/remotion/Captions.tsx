@@ -38,10 +38,10 @@ const Card: React.FC<{ tokens: CaptionToken[] }> = ({ tokens }) => (
               key={i}
               style={{
                 fontFamily: token.accent
-                  ? brand.type.families.display
+                  ? brand.type.families.accent
                   : brand.type.families.body,
                 fontWeight: token.accent
-                  ? brand.type.weights.black
+                  ? brand.type.weights.regular
                   : brand.type.weights.semibold,
                 fontStyle: token.accent ? "italic" : "normal",
                 color: token.accent ? brand.color.primary : brand.color.text.onDark,
