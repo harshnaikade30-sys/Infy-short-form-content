@@ -62,7 +62,7 @@ def main() -> int:
     lines = [
         "# Cue sheet",
         "",
-        f"{len(rows)} scenes · {len(audible)} with sound · {len(rows) - len(audible)} silent",
+        f"{len(rows)} scenes | {len(audible)} with sound | {len(rows) - len(audible)} silent",
         "",
         "Roughly half of all events should end up silent. If this sheet is mostly",
         "audible, cut cues rather than adding more.",

@@ -73,8 +73,8 @@ def main() -> int:
 
     size_mb = dest.stat().st_size / 1_048_576
     print(f"\nmaster: {dest}")
-    print(f"{spec['w']}x{spec['h']} · {size_mb:.1f} MB · target -14 LUFS / -1 dBTP")
-    print("Loudness is measured, but the mix has not been heard — ask the user to listen.")
+    print(f"{spec['w']}x{spec['h']} | {size_mb:.1f} MB | target -14 LUFS / -1 dBTP")
+    print("Loudness is measured, but the mix has not been heard - ask the user to listen.")
     return 0
 
 

@@ -1,4 +1,4 @@
-# Install the video-edit skill on Windows. -Check verifies only, -Uninstall removes.
+﻿# Install the video-edit skill on Windows. -Check verifies only, -Uninstall removes.
 param([switch]$Check, [switch]$Uninstall, [switch]$Project)
 
 $Repo = Split-Path -Parent $MyInvocation.MyCommand.Path

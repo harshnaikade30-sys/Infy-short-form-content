@@ -8,6 +8,16 @@ import subprocess
 import sys
 from pathlib import Path
 
+# A legacy Windows console defaults to a codepage that cannot encode much
+# beyond ASCII, and print() raises UnicodeEncodeError rather than degrading.
+# The scripts are kept pure ASCII (see tools/check_encoding.py), but a brand
+# file or a filename can still carry anything, so never let output crash a run.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError, OSError):
+        pass
+
 FORMATS = {
     "vertical":  {"w": 1080, "h": 1920, "aspect": "9:16",
                   "safe": {"top": .14, "bottom": .22, "x": .06},

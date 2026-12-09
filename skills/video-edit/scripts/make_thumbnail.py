@@ -47,7 +47,7 @@ def extract(root: Path, master: Path, count: int) -> None:
 
     raws = sorted(out.glob("raw-*.png"))
     if not raws:
-        die("ffmpeg produced no frames — is the master readable?")
+        die("ffmpeg produced no frames - is the master readable?")
 
     scored = []
     for frame in raws:
@@ -77,7 +77,7 @@ def extract(root: Path, master: Path, count: int) -> None:
         encoding="utf-8")
 
     print(f"{len(kept)} candidate frames in {out}")
-    print("\nRanked by contrast spread and exposure — a heuristic for 'not blurry,")
+    print("\nRanked by contrast spread and exposure - a heuristic for 'not blurry,")
     print("not blown out'. It says nothing about expression or composition.")
     print("Show these to the user and let them choose.")
 
@@ -106,7 +106,7 @@ def check(root: Path, cover: Path, fmt: str) -> None:
              "-vf", "scale=150:-1", str(out / "grid-thumb-150px.png")])
         print(f"written: {out}")
         print("\nCheck grid-1x1.png: everything that carries meaning must survive")
-        print("that crop. Then check grid-thumb-150px.png — if the text is not")
+        print("that crop. Then check grid-thumb-150px.png - if the text is not")
         print("readable there, it is too small or too long.")
 
 

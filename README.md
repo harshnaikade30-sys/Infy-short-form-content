@@ -21,14 +21,22 @@ cd Infy-short-form-content
 powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1
 ```
 
-That installs ffmpeg, Node, Python, yt-dlp and git, creates the Remotion
-project with the templates and brand tokens, installs the skill, and prompts
-once for the Freepik key (stored in a gitignored `.env`, never committed).
+The `.ps1` only installs the toolchain via winget and refreshes PATH; all the
+real work is in `setup.py`, which runs the same on every platform. It creates
+the Remotion project with the templates and brand tokens, installs the skill,
+and prompts once for the Freepik key (stored in a gitignored `.env`, never
+committed).
 
 **macOS / Linux:**
 
 ```bash
-./install.sh              # then: npx create-video@latest
+python3 setup.py
+```
+
+**Already have the toolchain?** Skip winget entirely:
+
+```powershell
+python setup.py --brand infylearn --project .\reels
 ```
 
 Then paste [`prompts/00-bootstrap.md`](prompts/00-bootstrap.md) into Claude. It
@@ -134,6 +142,28 @@ build** with it rather than guessing a colour. `board-infinity.json` ships in
 that state deliberately — fill it in before using it.
 
 ---
+
+## Working on this repo
+
+Run before committing:
+
+```bash
+python tools/check_encoding.py
+```
+
+It enforces two rules that exist because breaking them cost a debugging round:
+`.ps1` files must be pure ASCII **and** carry a UTF-8 BOM, and `.py` files must
+be pure ASCII.
+
+Windows PowerShell 5.1 reads a `.ps1` as the system ANSI codepage unless the
+file has a BOM. A UTF-8 em dash then decodes as three cp1252 characters, the
+last being a right smart quote -- which PowerShell treats as a string
+delimiter. The string closes early, every subsequent brace unbalances, and the
+parser blames a line nowhere near the real problem. The same class of bug makes
+Python's `print()` raise `UnicodeEncodeError` on a legacy Windows console.
+
+So: plain hyphens, straight quotes, no arrows or middle dots in code. Markdown
+is unaffected -- write prose normally.
 
 ## Honest limits
 

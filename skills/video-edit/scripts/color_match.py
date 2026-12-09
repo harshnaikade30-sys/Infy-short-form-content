@@ -41,7 +41,7 @@ def main() -> int:
     root = project_root()
     clips = input_clips(root)
     if len(clips) < 2:
-        print("Only one clip — nothing to match.")
+        print("Only one clip - nothing to match.")
         return 0
 
     measured = {clip: stats(clip) for clip in clips}
@@ -83,7 +83,7 @@ def main() -> int:
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
     print(f"\nwritten: {dest}")
-    print("These are shot-matching moves only — not a grade. See references/09-color-match.md.")
+    print("These are shot-matching moves only - not a grade. See references/09-color-match.md.")
     return 0
 
 

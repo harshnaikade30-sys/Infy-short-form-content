@@ -112,7 +112,7 @@ def main() -> int:
     removed = sum(c["end"] - c["start"] for c in cuts)
     total = data.get("total_duration", 0)
 
-    print(f"{len(cuts)} cuts proposed — removes {removed:.1f}s of {total:.1f}s "
+    print(f"{len(cuts)} cuts proposed - removes {removed:.1f}s of {total:.1f}s "
           f"({removed / total * 100:.0f}%), leaving {total - removed:.1f}s\n")
     for i, cut in enumerate(cuts, 1):
         print(f"{i:>3}. {ts(cut['start'])} -> {ts(cut['end'])}  "

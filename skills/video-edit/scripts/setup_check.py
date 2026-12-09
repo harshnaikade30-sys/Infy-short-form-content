@@ -100,7 +100,7 @@ def main() -> int:
     root = Path(__file__).resolve().parents[3]
     remotion = any((root / p).exists() for p in ("node_modules/remotion", "remotion.config.ts"))
     print(f"  [{'ok' if remotion else 'note'}]{'      ' if remotion else '    '}remotion   "
-          f"{'found' if remotion else 'not set up yet — run: npx create-video@latest'}")
+          f"{'found' if remotion else 'not set up yet - run: npx create-video@latest'}")
 
     if env("FREEPIK_API_KEY"):
         print("  [ok]      freepik    key present")

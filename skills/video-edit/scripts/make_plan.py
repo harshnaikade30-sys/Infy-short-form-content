@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate 02_script/edit-plan.md — the document the user fills in before any build."""
+"""Generate 02_script/edit-plan.md - the document the user fills in before any build."""
 from __future__ import annotations
 
 import argparse
@@ -47,24 +47,24 @@ def beats(transcript: dict) -> list[dict]:
 def suggest(line: str, index: int, total: int) -> list[str]:
     ideas: list[str] = []
     if index == 0:
-        ideas.append("**Hook** — reframe eyes to upper third, large hook text, one supporting visual (Key 4)")
+        ideas.append("**Hook** - reframe eyes to upper third, large hook text, one supporting visual (Key 4)")
     if NUMERIC.search(line):
-        ideas.append("**Circular counter** — ring animating up to the number named (Key 3)")
+        ideas.append("**Circular counter** - ring animating up to the number named (Key 3)")
     if COMPARE.search(line):
-        ideas.append("**Before / after** — two cards linked by one arrow (Key 3)")
+        ideas.append("**Before / after** - two cards linked by one arrow (Key 3)")
     if TOOLS.search(line):
-        ideas.append("**Notification pop** — product logo, title, one line of body (Key 3)")
+        ideas.append("**Notification pop** - product logo, title, one line of body (Key 3)")
     if ENUM.search(line):
-        ideas.append("**Listicle** — rhombus chapters, or a list pop if it is a flat list (Key 2 / 3)")
+        ideas.append("**Listicle** - rhombus chapters, or a list pop if it is a flat list (Key 2 / 3)")
     if THESIS.search(line):
-        ideas.append("**Full-screen text** — high contrast, one idea (Key 5)")
+        ideas.append("**Full-screen text** - high contrast, one idea (Key 5)")
     if BREAK.search(line) and index > 0:
-        ideas.append("**Pattern break** — track the subject, desaturate, reverb on the "
+        ideas.append("**Pattern break** - track the subject, desaturate, reverb on the "
                      "voice, no graphic at all (Key 3). Once or twice per video, max")
     if len(line.split()) > 22:
-        ideas.append("**Single-element scene** — screen recording or image filling frame (Key 5)")
+        ideas.append("**Single-element scene** - screen recording or image filling frame (Key 5)")
     if not ideas:
-        ideas.append("**A-roll with captions only** — this line makes no claim that wants a graphic")
+        ideas.append("**A-roll with captions only** - this line makes no claim that wants a graphic")
     return ideas[:4]
 
 
@@ -86,14 +86,14 @@ def main() -> int:
 
     rows = beats(transcript)
     lines = [
-        f"# Edit plan — {project.get('name', root.name)}",
+        f"# Edit plan - {project.get('name', root.name)}",
         "",
-        f"Format **{project.get('format')}** · brand **{project.get('brand')}** · "
-        f"{len(rows)} beats · {ts(transcript.get('total_duration', 0))} raw",
+        f"Format **{project.get('format')}** | brand **{project.get('brand')}** | "
+        f"{len(rows)} beats | {ts(transcript.get('total_duration', 0))} raw",
         "",
         "Fill in **Intent** and **Scene** for every beat. Intent is what you want the",
         "viewer to get from this moment; Scene is which design delivers it. Pick from",
-        "the suggestions or write your own — they are prompts, not a menu.",
+        "the suggestions or write your own - they are prompts, not a menu.",
         "",
         "Leave Scene as `A-roll` where the line should just be the speaker and captions.",
         "Roughly a third of beats carrying a graphic is a good target; more than half",
@@ -104,7 +104,7 @@ def main() -> int:
     ]
     for i, row in enumerate(rows):
         lines += [
-            f"### {i + 1}. `{ts(row['start'])} → {ts(row['end'])}`",
+            f"### {i + 1}. `{ts(row['start'])} -> {ts(row['end'])}`",
             "",
             f"> {row['line']}",
             "",
