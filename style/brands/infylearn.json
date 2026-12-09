@@ -1,0 +1,32 @@
+{
+  "id": "infylearn",
+  "name": "InfyLearn",
+  "note": "Tokens mirror the InfyLearn Ant Design theme. Keep in sync with the design system; this file is the single source of truth for video.",
+  "color": {
+    "primary": "#0075EB",
+    "success": "#05C170",
+    "warning": "#FCA106",
+    "error": "#D13845",
+    "info": "#0075EB",
+    "blueRamp": ["#F5FAFF","#E6F3FF","#BDDEFF","#8AC4FF","#57ABFF","#1F8FFF","#0075EB","#006BD6","#004CA3","#002B6B","#00173D"],
+    "neutralRamp": ["#FFFFFF","#FAFAFA","#F5F5F5","#F0F0F0","#D9D9D9","#BFBFBF","#8C8C8C","#595959","#434343","#262626","#1F1F1F","#141414","#000000"],
+    "text": { "primary": "#262626", "secondary": "#595959", "tertiary": "#8C8C8C", "onDark": "#FFFFFF" },
+    "surface": { "base": "#FFFFFF", "layout": "#FAFAFA", "border": "#D9D9D9", "primarySubtle": "#F5FAFF" }
+  },
+  "type": {
+    "families": { "display": "Lato", "body": "Inter" },
+    "note": "InfyLearn uses Lato and Inter only. Do not introduce another typeface for video. Where the rulebook calls for a script/accent font, use Lato Black italic instead and rely on color for emphasis.",
+    "weights": { "regular": 400, "medium": 500, "semibold": 600, "bold": 700, "black": 900 }
+  },
+  "shape": { "radius": 10, "radiusSm": 8, "radiusXs": 8, "strokeWidth": 1.5 },
+  "motion": {
+    "popIn": { "durationMs": 320, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "scaleFrom": 0.92, "opacityFrom": 0, "blurFromPx": 8 },
+    "popOut": { "durationMs": 220, "easing": "cubic-bezier(0.4, 0, 1, 1)", "scaleTo": 0.96, "opacityTo": 0 },
+    "slide": { "durationMs": 420, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "distancePx": 48 }
+  },
+  "tone": {
+    "voice": "Direct, practical, no hype. Speak to educators and placement teams, not to consumers.",
+    "avoid": ["exclamation marks in on-screen text", "emoji in captions", "superlatives without a number"]
+  },
+  "logo": { "path": "03_assets/brand/infylearn-logo.svg", "clearspaceMultiple": 1.0, "minHeightPx": 48 }
+}

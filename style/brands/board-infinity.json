@@ -1,0 +1,23 @@
+{
+  "id": "board-infinity",
+  "name": "Board Infinity",
+  "status": "INCOMPLETE — fill these in before using this brand",
+  "note": "Values marked TODO must be replaced with the real Board Infinity tokens. The skill will refuse to build with a TODO value rather than guess.",
+  "color": {
+    "primary": "TODO",
+    "success": "TODO",
+    "warning": "TODO",
+    "error": "TODO",
+    "text": { "primary": "TODO", "secondary": "TODO", "tertiary": "TODO", "onDark": "#FFFFFF" },
+    "surface": { "base": "#FFFFFF", "layout": "TODO", "border": "TODO", "primarySubtle": "TODO" }
+  },
+  "type": { "families": { "display": "TODO", "body": "TODO" }, "weights": { "regular": 400, "semibold": 600, "bold": 700 } },
+  "shape": { "radius": "TODO", "strokeWidth": 1.5 },
+  "motion": {
+    "popIn": { "durationMs": 320, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "scaleFrom": 0.92, "opacityFrom": 0, "blurFromPx": 8 },
+    "popOut": { "durationMs": 220, "easing": "cubic-bezier(0.4, 0, 1, 1)", "scaleTo": 0.96, "opacityTo": 0 },
+    "slide": { "durationMs": 420, "easing": "cubic-bezier(0.22, 1, 0.36, 1)", "distancePx": 48 }
+  },
+  "tone": { "voice": "TODO", "avoid": [] },
+  "logo": { "path": "03_assets/brand/board-infinity-logo.svg", "clearspaceMultiple": 1.0, "minHeightPx": 48 }
+}

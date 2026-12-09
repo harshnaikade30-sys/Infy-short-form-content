@@ -1,0 +1,28 @@
+# Secrets — never commit
+.env
+*.key
+
+# Project working folders (these live beside the repo, not in it)
+01_input/
+02_script/
+03_assets/generated/
+04_output/
+project.json
+
+# Reference media is heavy; keep the derived breakdowns, not the videos
+style/inspiration/videos/
+style/inspiration/frames/
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.wav
+
+# Toolchain
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+whisper.cpp/
+out/

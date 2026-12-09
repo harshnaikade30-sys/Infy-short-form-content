@@ -1,0 +1,134 @@
+# video-edit
+
+A Claude skill that turns raw footage into a finished, premium edit — cuts,
+captions, motion graphics, sound design and music — rendered with Remotion.
+
+Install it on any machine, point it at a folder of footage, and it produces the
+same house style every time. That reproducibility is the whole point: the style
+lives in this repo as text and tokens, not in one person's head or one laptop.
+
+Runs natively on **Windows, macOS and Linux**. No WSL. No Premiere Pro.
+
+---
+
+## Quick start
+
+```bash
+git clone https://github.com/USERNAME/video-edit-skill.git
+cd video-edit-skill
+./install.sh              # Windows: .\install.ps1
+```
+
+Then paste [`prompts/00-bootstrap.md`](prompts/00-bootstrap.md) into Claude. It
+asks for your format, creates the project folders, and stops.
+
+---
+
+## How it works
+
+Claude can't see or hear a video. It reads one, through tools:
+
+| Tool | Job |
+|---|---|
+| ffmpeg / ffprobe | cuts, concatenation, colour matching, encoding |
+| Faster-Whisper | word-level transcript, so Claude knows what is said when |
+| Remotion | motion graphics as React code, rendered to MP4 |
+| yt-dlp | pulling reference reels |
+| Freepik API | generating images and clips a scene needs (optional) |
+
+The pipeline runs in eleven steps, detailed in
+[`skills/video-edit/references/01-pipeline.md`](skills/video-edit/references/01-pipeline.md).
+Two of them are hard stops where Claude waits for you:
+
+**Step 0 — the format gate.** Every run begins by asking which platform,
+aspect ratio, duration and brand. Nothing is assumed.
+
+**Step 5 — the planning document.** Claude generates a document with every
+script beat and up to four suggested scene designs, then stops. You decide what
+each moment shows; Claude decides how to build it. This is the step that
+separates a real edit from AI slop, and the skill will not skip it.
+
+---
+
+## The style, in three layers
+
+| Layer | Fixes | Lives in |
+|---|---|---|
+| **Structure** | Which scene types exist and how they animate | `skills/video-edit/references/02-rulebook.md` |
+| **Brand** | Colour, type, radius, motion timing, tone | `style/brands/<id>.json` |
+| **Reference** | Pacing and vocabulary from your own reels | `style/animations/`, `style/inspiration/` |
+
+Later layers only override what they explicitly define. A reference reel never
+overrides a brand token — that is how the look stays consistent while still
+learning from new material.
+
+### The five keys
+
+The scene vocabulary, in full in the rulebook:
+
+1. **Captions** — lower third, gradient scrim, two type weights, phrase-grouped pops
+2. **UI listicles** — rhombus chapter markers, introduced once and recalled
+3. **UI pops and counters** — before/after, notification, circular counter, list pop
+4. **Hooks** — speaker + text + one visual, eyes on the upper third
+5. **Full-screen animations** — listicle walks, single-element scenes, full-screen text, out-of-frame zooms
+
+---
+
+## Repo layout
+
+```
+skills/video-edit/
+  SKILL.md              what Claude reads first
+  references/           the style definition and the pipeline
+  scripts/              transcribe, cut, colour-match, plan, cue, encode
+  templates/remotion/   React components implementing the five keys
+style/
+  brands/               brand token files — the single source of truth for colour and type
+  animations/           per-animation breakdowns derived from reference reels
+  inspiration/          screenshots (videos are gitignored — see below)
+prompts/
+  00-bootstrap.md       paste into Claude on a new machine
+  01-train-from-references.md
+```
+
+### Why reference *videos* aren't in the repo
+
+Git handles text and images well and video badly. What makes the output
+reproducible is the *derived* material — the rulebook, the brand tokens, the
+animation breakdowns, the screenshots — and all of that is small, diffable and
+reviewable. Raw reels are gitignored; keep them in shared storage and link them
+from `style/inspiration/README.md` if you need the originals.
+
+---
+
+## Adding a brand
+
+Copy `style/brands/infylearn.json`, change `id` and `name`, fill every field.
+
+A brand file with a `TODO` value is incomplete, and the skill **refuses to
+build** with it rather than guessing a colour. `board-infinity.json` ships in
+that state deliberately — fill it in before using it.
+
+---
+
+## Honest limits
+
+- **Claude cannot watch the render.** Every preview needs human eyes. The skill
+  is written never to claim a video looks good.
+- **Long-form is slow.** A 7-minute edit is hours of build time and a large
+  chunk of a usage window. Short-form is where this pays off.
+- **Rotoscoping is optional.** Text-behind-subject needs a matte; on Windows
+  and Linux you supply alpha PNGs or skip it.
+- **Colour is matched, not graded.** Shots are matched to each other. There is
+  no log conversion and no creative look.
+- **Freepik bills separately** from a consumer subscription.
+
+---
+
+## Credit
+
+The pipeline shape combines two public walkthroughs: Joseph's five-key
+short-form style and his reference-folder-plus-breakdown training method, and
+Dheeraj Mehra's four-tool setup and Reference/Input/Output folder convention.
+Neither author's skill is included here — this is an independent implementation
+of the approach.
