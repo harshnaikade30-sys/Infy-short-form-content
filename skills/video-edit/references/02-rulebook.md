@@ -35,10 +35,22 @@ emphasis. Use the accent face or don't emphasise.
 Do not introduce a third face. If a word needs more weight than the accent face
 gives it, the problem is the line, not the typography.
 
-**Composition order.** Place the accent words first — pick the one or two words
-that carry the meaning of the line. Then fit the rest of the sentence into the
-gaps around them. Never more than two accent words per line; one is usually
-right.
+**Composition order — this is an algorithm, not a preference.** Captions are
+not set as a centred block of text. They are *assembled*, in this order:
+
+1. Pick the one or two words in the line that carry its meaning.
+2. Place those first, in the accent face, wherever they sit best in the
+   caption box — they are the anchor.
+3. Look at the gaps left around them.
+4. Fit the rest of the sentence into those gaps, in the body face.
+
+The result is deliberately irregular: body words sit above, below and beside
+the accent words rather than flowing in neat centred lines. That irregularity
+is most of what makes the caption read as designed rather than auto-generated.
+A centred two-line block with one word coloured in is the wrong thing, even
+though it contains the same words.
+
+Never more than two accent words per line; one is usually right.
 
 **Line length.** Maximum 5 words per line, maximum 2 lines on screen. If a
 sentence exceeds that, split it across caption cards rather than shrinking the
@@ -56,8 +68,9 @@ reads as a template.
 For chapter-based videos. Shows the viewer the shape of what is coming.
 
 **When.** Introduce all chapters once, early — immediately after the hook, on
-the line that names how many parts there are. Then recall a single chapter each
-time the video reaches it.
+the line that names how many parts there are. Three is the usual count and the
+one the layout is designed around; more than four stops reading as a set.
+Then recall a single chapter each time the video reaches it.
 
 **Design.** A rhombus (square rotated 45°) with a subtle vertical gradient from
 `brand.color.blueRamp[5]` to `brand.color.primary`, a 1.5px stroke in
@@ -88,6 +101,26 @@ that matches what is being *said* — never decorate a line that makes no claim.
 
 All four use `brand.motion.popIn` in and `brand.motion.popOut` out. None of them
 should stay on screen longer than the line that motivated them, plus 400ms.
+
+### The pattern break
+
+A fifth device, different in kind from the four above: instead of adding a
+graphic, it changes the treatment of the A-roll itself. Use it on the line that
+undercuts or complicates what came before — "the problem is…", "but here's what
+nobody tells you", a sudden admission.
+
+Three things happen together:
+
+- **Track the subject**, holding the tip of the nose at frame centre, so the
+  speaker is locked still while the background moves.
+- **Desaturate** the image.
+- **Add reverb** to the voice.
+
+No graphic at all. The absence is the point — after a run of animated scenes,
+the picture going quiet and grey lands harder than anything you could add.
+
+Use it once, twice at most, in a short-form piece. It stops working the moment
+it becomes a pattern of its own.
 
 ---
 
@@ -126,6 +159,11 @@ A-roll goes away entirely. Four families:
 - **Out-of-frame zoom** — pull back from the A-roll to reveal the speaker
   sitting inside a larger canvas holding other elements, then push into one.
   Use to introduce examples. Expensive; at most twice per video.
+- **Pan across the canvas** — the continuation of the zoom-out rather than a
+  separate move. Once pulled back, the camera travels sideways across a row of
+  material: slide through weak examples, keep panning to arrive at the strong
+  one. The journey is the argument, so the order of what you pass matters as
+  much as the destination.
 
 **Rule of restraint.** No two full-screen animations back to back without at
 least two seconds of A-roll between them. The A-roll is what makes the

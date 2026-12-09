@@ -16,6 +16,7 @@ COMPARE = re.compile(r"\b(versus|vs\.?|instead of|rather than|before|after|used 
 TOOLS = re.compile(r"\b(figma|notion|slack|excel|sheets|canva|photoshop|premiere|claude|chatgpt|linkedin|instagram|youtube|zoom|teams|github)\b", re.I)
 ENUM = re.compile(r"\b(first|second|third|finally|step \d|three|four|five|reasons?|ways?|things?|points?)\b", re.I)
 THESIS = re.compile(r"\b(the point is|here'?s the thing|the truth is|what matters|the real|remember|bottom line)\b", re.I)
+BREAK = re.compile(r"\b(the problem is|but|however|the catch|nobody tells you|here'?s the thing|truth is|except|unfortunately|most people)\b", re.I)
 
 
 def beats(transcript: dict) -> list[dict]:
@@ -57,6 +58,9 @@ def suggest(line: str, index: int, total: int) -> list[str]:
         ideas.append("**Listicle** — rhombus chapters, or a list pop if it is a flat list (Key 2 / 3)")
     if THESIS.search(line):
         ideas.append("**Full-screen text** — high contrast, one idea (Key 5)")
+    if BREAK.search(line) and index > 0:
+        ideas.append("**Pattern break** — track the subject, desaturate, reverb on the "
+                     "voice, no graphic at all (Key 3). Once or twice per video, max")
     if len(line.split()) > 22:
         ideas.append("**Single-element scene** — screen recording or image filling frame (Key 5)")
     if not ideas:

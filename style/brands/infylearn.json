@@ -56,7 +56,7 @@
       "accent": "EB Garamond",
       "accentPreferred": "Apple Garamond"
     },
-    "note": "Poppins carries all regular caption and display text. The accent family is the italic serif used for the one or two highlighted words per caption line.\naccentPreferred is the face Harsh asked for; accent is what actually renders. Apple Garamond is an Apple-proprietary font: it is not on Windows, not on Google Fonts, and cannot be redistributed in this repo, so a render on any non-Mac machine would silently fall back to a default serif and the style would drift. EB Garamond is a free Google Font with the same humanist-italic character and is what the templates load. Change `accent` if you license something closer.",
+    "note": "Poppins carries all regular caption and display text. The accent family is the italic serif used for the one or two highlighted words per caption line.\naccentPreferred is the face Harsh asked for; accent is what actually renders. Apple Garamond is an Apple-proprietary font: it is not on Windows, not on Google Fonts, and cannot be redistributed in this repo, so a render on any non-Mac machine would silently fall back to a default serif and the style would drift. EB Garamond is a free Google Font with the same humanist-italic character and is what the templates load. Change `accent` if you license something closer.\nProvenance: the style this derives from pairs 'Creator Display' (body) with Apple Garamond (accent). Poppins replaces Creator Display here because it is freely licensed and renders identically on every machine.",
     "weights": {
       "regular": 400,
       "medium": 500,

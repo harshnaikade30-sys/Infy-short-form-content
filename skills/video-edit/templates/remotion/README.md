@@ -22,12 +22,20 @@ Then set `FORMAT` in `theme.ts` to the format agreed in Step 0, point
 | `Listicle.tsx` | 2 | Rhombus chapter intro and single-chapter recall |
 | `UIPop.tsx` | 3 | Notification pop, before/after, list pop |
 | `Counter.tsx` | 3 | Circular counter that animates to its value |
+| `PatternBreak.tsx` | 3 | Subject tracking + desaturation for the line that undercuts |
 | `FullScreen.tsx` | 5 | Full-screen text, single-element scene, out-of-frame zoom |
 | `SafeArea.tsx` | — | Dev overlay for margins and caption baseline |
 | `Root.tsx` | — | Composition registration and the scene scaffold |
 
 Key 4 (the hook) is not a component — it is a composition of a reframed A-roll,
 one large text element and one supporting graphic from the others.
+
+`Captions` takes **rows**, not a flat word list. That is deliberate: captions
+are assembled accent-words-first with body words fitted into the gaps around
+them, and varying `align`, `scale` and `offset` per row is how you produce that
+irregularity. Passing a flat `tokens` array still works and renders one centred
+row — which is the exact look the style exists to avoid, so use it only as a
+stopgap.
 
 ## Rules that live in code
 

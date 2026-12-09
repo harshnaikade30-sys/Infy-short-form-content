@@ -19,6 +19,18 @@ hierarchy, generous space, one idea per scene, restrained color.
 - **Confident type.** Large, few words, high contrast. If text needs to be
   small to fit, there are too many words.
 
+## What the style definition covers
+
+Three things, and the third is the one people skip:
+
+- **Rulebook** — the measurable details: font sizes, spacing, layout, animation
+  curves, movement speed.
+- **Lookbook** — this file: shapes, colours, gradients, icon styles, and the
+  assets actually used.
+- **Animation reference** — one entry per animation, each with a still of the
+  design, a keyframe sheet, and a written breakdown of how the motion works.
+  See `style/animations/`.
+
 ## Materials
 
 - Translucent cards with backdrop blur over footage

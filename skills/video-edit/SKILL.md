@@ -83,8 +83,9 @@ is the longest step; work through the plan in order and do not improvise scenes
 the user did not plan.
 
 **Step 8 — Preview and notes.** Render a 540p preview to `04_output/preview/`.
-Walk the user through it and collect notes. Apply them. Repeat once more if
-needed.
+Walk the user through it, give them the note vocabulary, collect notes, batch
+them, re-render only what changed. Two rounds is normal. See
+`references/12-review-notes.md`.
 
 **Step 9 — Sound.** Only after picture lock. Build a cue sheet
 (`scripts/cue_sheet.py`) listing every on-screen event and the SFX it wants,
@@ -114,6 +115,7 @@ crop with `--check`. Produce 3–4 text variants. See `references/11-thumbnails.
 - `references/09-color-match.md` — basic shot matching
 - `references/10-pitfalls.md` — read this before the first build
 - `references/11-thumbnails.md` — covers: the hook, frozen
+- `references/12-review-notes.md` — review vocabulary and realistic timings
 
 ## Honest limits
 
