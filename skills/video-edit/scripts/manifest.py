@@ -43,7 +43,7 @@ def beats_from_plan(plan: str) -> list[dict]:
         head = re.match(r"(\d+)\.\s+`([^`]+)`", block)
         if not head:
             continue
-        span = head.group(2).replace("→", "->")
+        span = head.group(2).replace("\u2192", "->")
         a, _, b = span.partition("->")
 
         def secs(x: str) -> float:

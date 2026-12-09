@@ -152,8 +152,12 @@ that state deliberately — fill it in before using it.
 Run before committing:
 
 ```bash
-python tools/check_encoding.py
+python tools/check_encoding.py && git commit ...
 ```
+
+Mind the `&&`. Piping it into anything (`| tail`) throws away its exit code,
+and a failing guard then lets the commit through — which has already happened
+once.
 
 It enforces two rules that exist because breaking them cost a debugging round:
 `.ps1` files must be pure ASCII **and** carry a UTF-8 BOM, and `.py` files must

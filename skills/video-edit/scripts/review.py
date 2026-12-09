@@ -216,10 +216,20 @@ def main() -> int:
         if ink_fraction(g, (0, int(h * (1 - bottom)), w, h)) > 0.012:
             notes.append(f"{label}: content in the bottom {int(bottom*100)}% "
                          "(caption bar and action rail sit there)")
+        # A surface that bleeds to the edge is normal and gives a thin, quiet
+        # band. Clipped text and detail give a dense one. Only the dense case
+        # is worth stopping for.
         for name, box in (("left", (0, 0, EDGE_BAND, h)),
-                          ("right", (w - EDGE_BAND, 0, w, h))):
-            if ink_fraction(g, box) > 0.025:
-                problems.append(f"{label}: content touches the {name} edge - likely clipped")
+                          ("right", (w - EDGE_BAND, 0, w, h)),
+                          ("top", (0, 0, w, EDGE_BAND)),
+                          ("bottom", (0, h - EDGE_BAND, w, h))):
+            density = ink_fraction(g, box)
+            if density > 0.10:
+                problems.append(f"{label}: dense content at the {name} edge "
+                                f"({density * 100:.0f}%) - likely clipped")
+            elif density > 0.03:
+                notes.append(f"{label}: something reaches the {name} edge - "
+                             "check it is a deliberate bleed, not clipping")
         if ink_fraction(g, (int(w * side), 0, int(w * (1 - side)), h)) < 0.0015:
             notes.append(f"{label}: almost nothing inside the safe box")
 
