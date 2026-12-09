@@ -9,6 +9,10 @@ lives in this repo as text and tokens, not in one person's head or one laptop.
 
 Runs natively on **Windows, macOS and Linux**. No WSL. No Premiere Pro.
 
+New here, or picking this up after a gap? **[`CONTEXT.md`](CONTEXT.md)** is the
+cold-start briefing: what exists, what was decided and why, what is still open,
+and the sharp edges.
+
 ---
 
 ## Quick start
