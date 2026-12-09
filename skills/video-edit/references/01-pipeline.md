@@ -108,3 +108,17 @@ Picture must be locked. See `08-sound.md`.
 `python scripts/encode.py --format <format>`. Write to `04_output/`. Report
 path, duration, file size, and measured loudness. Remind the user that the
 loudness is measured but the mix has not been heard.
+
+## Step 11 — Cover
+
+Run after the master. Full detail in `11-thumbnails.md`; the shape is:
+
+1. Write the brief — what the viewer should wonder and feel — before designing.
+2. `python scripts/make_thumbnail.py --extract` for candidate hero frames.
+   Show them to the user; the ranking is a sharpness heuristic, not taste.
+3. Build the cover as a Remotion still from `templates/remotion/Thumbnail.tsx`.
+4. `python scripts/make_thumbnail.py --check` to see every crop the platform
+   applies — the TV 50% test for landscape, the 4:5 and 1:1 crops for vertical.
+5. Write 3-4 headline variants. On landscape, tell the user to A/B test them.
+
+Report the cover path alongside the master.

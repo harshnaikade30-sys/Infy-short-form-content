@@ -35,3 +35,13 @@ of a usage window. Tell the user the realistic cost before starting, not at the
 end.
 
 **Committing `.env`.** Check `git status` before any commit the user asks for.
+
+**Designing the cover around what the video shows.** Relevance does not earn a
+click. Start from what the viewer should wonder and feel, or the cover will be
+accurate and ignored.
+
+**Forgetting the crop.** A vertical cover that looks right at 9:16 can lose its
+headline entirely in the 1:1 profile grid. Always run `--check`.
+
+**Calling a cover good.** You cannot see it. Verify the crops and the contrast;
+leave the judgement to the user.

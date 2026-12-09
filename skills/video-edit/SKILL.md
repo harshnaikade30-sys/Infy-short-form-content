@@ -22,7 +22,9 @@ the edit as Remotion code, and renders an MP4.
    transform unless the user explicitly asks and names their camera profile.
 5. **Show, then change.** After the first render, stop and get notes. Expect two
    review rounds. Do not sound design before the picture is locked.
-6. **Never commit secrets.** The Freepik key lives in `.env`, which is gitignored.
+6. **Never commit secrets.** The Freepik key lives in `.env`, which is
+   gitignored. It is per-machine: a new device needs its own `.env`.
+7. **The cover is part of the deliverable.** Step 11 is not optional.
 
 ## Style layers
 
@@ -92,6 +94,12 @@ then place SFX and music and normalise. See `references/08-sound.md`.
 format chosen in Step 0. Write to `04_output/`. Report the file path, duration,
 size and the loudness figure.
 
+**Step 11 — Cover.** A video without a cover is not finished. Write the brief
+(what should the viewer *wonder*, what should they *feel*) before any visual
+work, extract candidate frames with `scripts/make_thumbnail.py --extract`, let
+the user pick, build the cover as a Remotion still, then verify every platform
+crop with `--check`. Produce 3–4 text variants. See `references/11-thumbnails.md`.
+
 ## Reference files
 
 - `references/00-checklist.md` — prerequisites, per-OS, and how to verify
@@ -105,6 +113,7 @@ size and the loudness figure.
 - `references/08-sound.md` — cue sheet, SFX, music, loudness
 - `references/09-color-match.md` — basic shot matching
 - `references/10-pitfalls.md` — read this before the first build
+- `references/11-thumbnails.md` — covers and thumbnails, per platform
 
 ## Honest limits
 

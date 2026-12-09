@@ -48,6 +48,12 @@ script beat and up to four suggested scene designs, then stops. You decide what
 each moment shows; Claude decides how to build it. This is the step that
 separates a real edit from AI slop, and the skill will not skip it.
 
+It finishes at **Step 11 — the cover**, because a video without a thumbnail
+isn't done. Covers are briefed from what the viewer should *wonder* and *feel*,
+built as a Remotion still so they're brand-locked, then checked against every
+crop the platform applies: the TV 50% test for YouTube, the 4:5 feed and 1:1
+grid crops for Reels.
+
 ---
 
 ## The style, in three layers
@@ -81,11 +87,12 @@ skills/video-edit/
   SKILL.md              what Claude reads first
   references/           the style definition and the pipeline
   scripts/              transcribe, cut, colour-match, plan, cue, encode
-  templates/remotion/   React components implementing the five keys
+  templates/remotion/   React components implementing the five keys + the cover
 style/
   brands/               brand token files — the single source of truth for colour and type
   animations/           per-animation breakdowns derived from reference reels
   inspiration/          screenshots (videos are gitignored — see below)
+  thumbnails/           cover references and their mechanisms
 prompts/
   00-bootstrap.md       paste into Claude on a new machine
   01-train-from-references.md
@@ -121,14 +128,19 @@ that state deliberately — fill it in before using it.
   and Linux you supply alpha PNGs or skip it.
 - **Colour is matched, not graded.** Shots are matched to each other. There is
   no log conversion and no creative look.
-- **Freepik bills separately** from a consumer subscription.
+- **Freepik bills separately** from a consumer subscription, and the key is
+  per-machine: every new device needs its own `.env`.
+- **Covers are checked, not judged.** Claude can verify the crops, contrast and
+  clutter. Whether a cover earns a click is your call, then the data's.
 
 ---
 
 ## Credit
 
-The pipeline shape combines two public walkthroughs: Joseph's five-key
-short-form style and his reference-folder-plus-breakdown training method, and
-Dheeraj Mehra's four-tool setup and Reference/Input/Output folder convention.
-Neither author's skill is included here — this is an independent implementation
-of the approach.
+The pipeline shape draws on three public walkthroughs: Joseph's five-key
+short-form style and his reference-folder-plus-breakdown training method,
+Dheeraj Mehra's four-tool setup and Reference/Input/Output folder convention,
+and Aprilynne Alter's thumbnail notes — the 50% test, question-and-emotion-first
+briefing, and sourcing mechanisms rather than images. No author's own skill or
+material is included here; this is an independent implementation of the
+approaches.

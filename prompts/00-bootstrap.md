@@ -34,6 +34,7 @@ Set up a video editing project using the video-edit skill.
        generated/          Freepik output, cached
      04_output/
        preview/            540p review renders
+       thumbnail/          cover, candidate frames, crop checks
                            masters land in 04_output/
 
 5. Copy the Remotion templates and my brand file into a Remotion project:
@@ -43,12 +44,18 @@ Set up a video editing project using the video-edit skill.
    cp style/brands/<brand>.json <remotion>/src/brand.json
    Set FORMAT in src/theme.ts to the format I chose.
 
-6. Tell me the absolute path of the project folder and ask me to connect it,
+6. Create .env from .env.example and ask me to paste my Freepik API key into
+   it. Do not print the key back to me and do not put it in any file that git
+   tracks — .env is gitignored and must stay that way. Every new machine needs
+   its own .env; the key is never committed.
+
+7. Tell me the absolute path of the project folder and ask me to connect it,
    then stop and wait. Do not start editing.
 
 Follow skills/video-edit/SKILL.md from Step 3 once I've put footage in 01_input/
-and connected the folder. Remember the hard rule: generate the planning document
-and stop for me to fill it in before you build anything.
+and connected the folder. Two hard rules: generate the planning document and stop
+for me to fill it in before you build anything, and don't call the video done
+until Step 11 has produced the cover.
 ```
 
 ---
