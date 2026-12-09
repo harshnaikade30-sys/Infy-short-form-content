@@ -1,7 +1,12 @@
 # Rulebook — the five keys
 
-These are the scene types the style is built from. Every scene in an edit must
-be one of these, or a deliberate variation the user asked for in the plan.
+These are the scene types available for the **graphics** medium. Decide the
+medium first (`13-mediums.md`); come here once a beat has earned a graphic.
+
+They are a vocabulary, not a checklist. There is no required ratio between
+them, and a beat that reads fine as A-roll does not get a graphic because the
+edit has not had one lately. Pick a key because the line needs that specific
+thing.
 
 Values written as `brand.x.y` resolve from `style/brands/<brand>.json`. Never
 hardcode a color or a typeface here.
@@ -35,7 +40,17 @@ emphasis. Use the accent face or don't emphasise.
 Do not introduce a third face. If a word needs more weight than the accent face
 gives it, the problem is the line, not the typography.
 
-**Composition order — this is an algorithm, not a preference.** Captions are
+**Two caption modes.** `standard` is the default: cleanly composed lines,
+phrase-grouped, with the emphasised word in the accent face and colour. It
+suits educational and product content, and most captions in most edits should
+be this.
+
+`assembled` is the irregular mode below. It is striking and it is slower to
+read, so it is for selected scenes — a hook, a thesis line — not for every
+caption in a video. The profile sets the default; the plan can override it per
+scene.
+
+**Assembled mode — this is an algorithm, not a preference.** Captions are
 not set as a centred block of text. They are *assembled*, in this order:
 
 1. Pick the one or two words in the line that carry its meaning.
@@ -45,10 +60,12 @@ not set as a centred block of text. They are *assembled*, in this order:
 4. Fit the rest of the sentence into those gaps, in the body face.
 
 The result is deliberately irregular: body words sit above, below and beside
-the accent words rather than flowing in neat centred lines. That irregularity
-is most of what makes the caption read as designed rather than auto-generated.
-A centred two-line block with one word coloured in is the wrong thing, even
+the accent words rather than flowing in neat centred lines. In this mode, a
+centred two-line block with one word coloured in is the wrong thing, even
 though it contains the same words.
+
+In `standard` mode a centred, well-set block is exactly right. The failure
+there is different: type too small, lines too long, or no emphasis at all.
 
 Never more than two accent words per line; one is usually right.
 
@@ -173,8 +190,13 @@ full-screen moments land.
 
 ## Global rules
 
-- **Rhythm.** Something changes on screen at least every 2.5 seconds, but a
-  single element never moves for its own sake. Motion marks meaning.
+- **Rhythm.** Something meaningful changes every 2-5 seconds - a cut, a
+  graphic, a text reveal, an interaction, a camera move. A product interaction
+  or a line that needs thinking about earns a longer hold. Motion marks
+  meaning; nothing moves for its own sake.
+- **Vary the frame.** Two scenes in a row with the same composition is the most
+  common failure in a finished edit. Change the scale, the layout or the
+  medium. See `18-composition.md`.
 - **Safe area.** Nothing meaningful inside the platform's unsafe margins. See
   `05-formats.md`.
 - **Color discipline.** One accent color per scene. `brand.color.primary`

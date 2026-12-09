@@ -15,6 +15,10 @@ the edit as Remotion code, and renders an MP4.
 2. **The user plans the edit, not you.** Step 5 is a planning document the user
    fills in. Skipping it produces generic AI slop. This is the single most
    important rule in this skill.
+2b. **Choose the medium before the technique.** Every beat gets A-roll, B-roll,
+   motion graphics or typography according to what the line needs
+   (`references/13-mediums.md`). The five keys are the vocabulary for the
+   graphics medium, not a checklist and not a quota.
 3. **Never invent brand values.** Colors, fonts, radii and spacing come from
    `style/brands/<brand>.json`. If a brand file is missing a value, ask.
 4. **Basic color match only.** Match shots to each other for exposure, white
@@ -22,6 +26,14 @@ the edit as Remotion code, and renders an MP4.
    transform unless the user explicitly asks and names their camera profile.
 5. **Show, then change.** After the first render, stop and get notes. Expect two
    review rounds. Do not sound design before the picture is locked.
+5b. **Review every render before sending it.** Render, pull frames, look at
+   them, fix what they show (`references/17-visual-review.md`). "It compiled"
+   is not a review, and a component that has never been rendered has not been
+   tested.
+5c. **Cover the whole script.** The manifest is checked against the transcript
+   before building (`references/16-scene-manifest.md`). Say exactly what a
+   deliverable is: a complete video, one scene, a supporting animation or a
+   test render.
 6. **Never commit secrets.** The Freepik key lives in `.env`, which is
    gitignored. It is per-machine: a new device needs its own `.env`.
 7. **The cover is part of the deliverable.** Step 11 is not optional.
@@ -45,7 +57,8 @@ ambiguous, or if the user mentions a client.
 Read `references/01-pipeline.md` for the detail of each step. Summary:
 
 **Step 0 — Format gate.** Ask the user, every single run, before touching
-footage: which platform and aspect ratio? Offer 9:16 (Reels/Shorts/TikTok),
+footage: which platform and aspect ratio, and which **profile**
+(`references/14-profiles.md`)? Offer 9:16 (Reels/Shorts/TikTok),
 16:9 (YouTube/landing page), 1:1 (feed/LinkedIn). Also confirm target duration
 and brand. Nothing else starts until this is answered. See `references/05-formats.md`.
 
@@ -116,6 +129,12 @@ crop with `--check`. Produce 3–4 text variants. See `references/11-thumbnails.
 - `references/10-pitfalls.md` — read this before the first build
 - `references/11-thumbnails.md` — covers: the hook, frozen
 - `references/12-review-notes.md` — review vocabulary and realistic timings
+- `references/13-mediums.md` — choosing A-roll, B-roll, graphics or typography
+- `references/14-profiles.md` — the four editing profiles
+- `references/15-design-fundamentals.md` — type pair, accent colour derivation, textures
+- `references/16-scene-manifest.md` — the manifest and the coverage check
+- `references/17-visual-review.md` — render, inspect frames, report honestly
+- `references/18-composition.md` — layout variety, hierarchy, collisions
 
 ## Honest limits
 
