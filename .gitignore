@@ -9,14 +9,21 @@
 04_output/
 project.json
 
-# Reference media is heavy; keep the derived breakdowns, not the videos
-style/inspiration/videos/
-style/inspiration/frames/
+# Working media stays out of git
 *.mp4
 *.mov
 *.m4v
 *.mkv
 *.wav
+style/inspiration/frames/
+
+# ...except reference reels, which are the point of the repo.
+# GitHub rejects files over 100MB and warns over 50MB; short-form reels are
+# normally 5-30MB so a couple of dozen is fine. If a file is bigger than 50MB,
+# compress it first rather than reaching for LFS.
+!style/inspiration/videos/
+!style/inspiration/videos/**/*.mp4
+!style/inspiration/videos/**/*.mov
 
 # Toolchain
 node_modules/
